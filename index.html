@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beranda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --warna-latar: #171717;
+  --warna-garis: #2e2e2e;
+  --warna-ikon: #7a7a7a;
+  --warna-aktif: #ffffff;
+  --warna-bening: transparent;
+  --huruf-utama: "Poppins", "JetBrains Mono", sans-serif;
+  --nol: 0;
+  --penuh: 100%;
+  --tinggi-layar: 100dvh;
+  --tinggi-tab: 4rem;
+  --lebar-maksimum: 30rem;
+  --ukuran-ikon: 1.625rem;
+  --tebal-garis: 1px;
+  --tebal-ikon: 1.8;
+  --tebal-fokus: 2px;
+  --jarak-fokus: -0.5rem;
+  --radius: 0.75rem;
+  --kolom-tab: repeat(5, 1fr);
+  --durasi: 160ms;
+  --warna-sian: #25f4ee;
+  --warna-merah-muda: #fe2c55;
+  --lebar-buat: 2.875rem;
+  --tinggi-buat: 1.875rem;
+  --geser-sisi: 0.25rem;
+  --radius-buat: 0.5rem;
+  --ukuran-plus: 1.25rem;
+  --tebal-plus: 3;
+  --warna-permukaan: #242424;
+  --jarak-kecil: 0.5rem;
+  --jarak-sedang: 0.75rem;
+  --jarak-aksi: 1.25rem;
+  --radius-kartu: 1.25rem;
+  --bulat: 50%;
+  --ukuran-aksi: 1.375rem;
+  --ukuran-avatar: 2.75rem;
+  --ukuran-lencana: 1.125rem;
+  --lebar-ikuti: 5rem;
+  --huruf-kecil: 0.8125rem;
+  --huruf-nama: 0.9375rem;
+  --tinggi-baris: 1.3;
+  --tebal-huruf: 500;
+  --isi-sisa: 1;
+  --susun-atas: 1;
+  --posisi-pertama: 0%;
+  --posisi-kedua: 100%;
+  --posisi-ketiga: 200%;
+  --lebar-titik: 1px;
+  --area-aman: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: var(--nol);
+  padding: var(--nol);
+}
+
+body {
+  min-height: var(--tinggi-layar);
+  background: var(--warna-latar);
+  font-family: var(--huruf-utama);
+}
+
+.bilah-tab {
+  position: fixed;
+  right: var(--nol);
+  bottom: var(--nol);
+  left: var(--nol);
+  padding-bottom: var(--area-aman);
+  background: var(--warna-latar);
+  border-top: var(--tebal-garis) solid var(--warna-garis);
+}
+
+.daftar-tab {
+  display: grid;
+  grid-template-columns: var(--kolom-tab);
+  width: var(--penuh);
+  max-width: var(--lebar-maksimum);
+  height: var(--tinggi-tab);
+  margin-inline: auto;
+}
+
+.tombol-tab {
+  display: grid;
+  place-items: center;
+  border: var(--nol);
+  border-radius: var(--radius);
+  background: var(--warna-bening);
+  color: var(--warna-ikon);
+  cursor: pointer;
+  transition: color var(--durasi);
+  -webkit-tap-highlight-color: var(--warna-bening);
+}
+
+.tombol-tab[aria-current="page"] {
+  color: var(--warna-aktif);
+}
+
+.tombol-buat {
+  display: grid;
+  place-items: center;
+  border: var(--nol);
+  background: var(--warna-bening);
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--warna-bening);
+}
+
+.bingkai-buat {
+  display: grid;
+  place-items: center;
+  width: var(--lebar-buat);
+  height: var(--tinggi-buat);
+  border-radius: var(--radius-buat);
+  background: var(--warna-aktif);
+  color: var(--warna-latar);
+  box-shadow:
+    calc(var(--geser-sisi) * -1) var(--nol) var(--nol) var(--warna-sian),
+    var(--geser-sisi) var(--nol) var(--nol) var(--warna-merah-muda);
+}
+
+.ikon-plus {
+  width: var(--ukuran-plus);
+  height: var(--ukuran-plus);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: var(--tebal-plus);
+}
+
+.tombol-buat:focus-visible,
+.tombol-tab:focus-visible {
+  outline: var(--tebal-fokus) solid var(--warna-aktif);
+  outline-offset: var(--jarak-fokus);
+}
+
+.ikon {
+  width: var(--ukuran-ikon);
+  height: var(--ukuran-ikon);
+  fill: currentColor;
+}
+
+.detail {
+  fill: none;
+  stroke: var(--warna-latar);
+  stroke-width: var(--tebal-ikon);
+  stroke-linecap: round;
+}
+
+.lubang {
+  fill: var(--warna-latar);
+}
+
+.konten {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jarak-sedang);
+  width: var(--penuh);
+  max-width: var(--lebar-maksimum);
+  position: sticky;
+  top: var(--nol);
+  height: var(--penuh);
+  margin-inline: auto;
+  background: var(--warna-latar);
+  padding: var(--jarak-kecil);
+  padding-bottom: calc(var(--tinggi-tab) + var(--area-aman) + var(--jarak-sedang));
+}
+
+.pratinjau {
+  flex: var(--isi-sisa);
+  width: var(--penuh);
+  min-height: var(--nol);
+  object-fit: cover;
+  border-radius: var(--radius-kartu);
+  background: var(--warna-permukaan);
+}
+
+.baris-aksi,
+.baris-profil,
+.kelompok-aksi,
+.tombol-aksi {
+  display: flex;
+  align-items: center;
+}
+
+.baris-aksi {
+  justify-content: space-between;
+}
+
+.baris-aksi,
+.baris-profil {
+  padding-inline: var(--jarak-kecil);
+}
+
+.kelompok-aksi {
+  gap: var(--jarak-aksi);
+}
+
+.tombol-aksi {
+  gap: var(--jarak-kecil);
+  border: var(--nol);
+  background: var(--warna-bening);
+  color: var(--warna-ikon);
+  font-family: var(--huruf-utama);
+  font-size: var(--huruf-kecil);
+  cursor: pointer;
+}
+
+.ikon-aksi {
+  width: var(--ukuran-aksi);
+  height: var(--ukuran-aksi);
+  fill: currentColor;
+}
+
+.ikon-suka {
+  transition: fill var(--durasi);
+}
+
+.tombol-aksi[aria-pressed='true'] .ikon-suka {
+  fill: var(--warna-merah-muda);
+}
+
+.ikon-favorit {
+  transition: color var(--durasi);
+}
+
+.tombol-favorit[aria-pressed='true'] .ikon-favorit {
+  color: var(--warna-aktif);
+}
+
+.favorit-belakang {
+  opacity: 0.45;
+}
+
+.favorit-depan {
+  stroke: var(--warna-latar);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.favorit-bintang {
+  fill: var(--warna-latar);
+  stroke: var(--warna-latar);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0) rotate(-72deg);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 160ms ease-in, opacity 160ms ease-in;
+}
+
+.tombol-favorit[aria-pressed='true'] .favorit-bintang {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity var(--durasi) ease-out;
+}
+
+.ikon-favorit.denyut {
+  animation: denyut 320ms ease-out;
+}
+
+@keyframes denyut {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.22);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favorit-bintang,
+  .tombol-favorit[aria-pressed='true'] .favorit-bintang {
+    transition: none;
+  }
+
+  .ikon-favorit.denyut {
+    animation: none;
+  }
+}
+
+.ikon-garis {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--tebal-ikon);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.baris-profil {
+  gap: var(--jarak-sedang);
+}
+
+.avatar {
+  position: relative;
+  width: var(--ukuran-avatar);
+  height: var(--ukuran-avatar);
+}
+
+.foto-avatar {
+  width: var(--penuh);
+  height: var(--penuh);
+  object-fit: cover;
+  border-radius: var(--bulat);
+  background: var(--warna-permukaan);
+}
+
+.lencana-tambah {
+  position: absolute;
+  right: var(--nol);
+  bottom: var(--nol);
+  z-index: var(--susun-atas);
+  display: grid;
+  place-items: center;
+  width: var(--ukuran-lencana);
+  height: var(--ukuran-lencana);
+  border: var(--nol);
+  border-radius: var(--bulat);
+  background: var(--warna-aktif);
+  color: var(--warna-latar);
+  cursor: pointer;
+}
+
+.ikon-lencana {
+  width: var(--penuh);
+  height: var(--penuh);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--tebal-plus);
+  stroke-linecap: round;
+}
+
+.identitas {
+  flex: var(--isi-sisa);
+  min-width: var(--nol);
+  line-height: var(--tinggi-baris);
+}
+
+.nama-game {
+  color: var(--warna-aktif);
+  font-size: var(--huruf-nama);
+  font-weight: var(--tebal-huruf);
+}
+
+.nama-kreator {
+  color: var(--warna-ikon);
+  font-size: var(--huruf-kecil);
+}
+
+.bingkai-ikuti {
+  width: var(--lebar-ikuti);
+  font-family: var(--huruf-utama);
+  font-size: var(--huruf-kecil);
+  font-weight: var(--tebal-huruf);
+}
+
+.tombol-aksi:focus-visible,
+.lencana-tambah:focus-visible {
+  outline: var(--tebal-fokus) solid var(--warna-aktif);
+}
+
+.bingkai-pratinjau {
+  position: relative;
+  display: flex;
+  flex: var(--isi-sisa);
+  min-height: var(--nol);
+}
+
+.aksi-pratinjau {
+  position: absolute;
+  right: var(--jarak-sedang);
+  bottom: var(--jarak-sedang);
+  display: flex;
+  gap: var(--jarak-kecil);
+}
+
+.tombol-pratinjau {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ukuran-avatar);
+  height: var(--ukuran-avatar);
+  border: var(--nol);
+  border-radius: var(--bulat);
+  background: color-mix(in srgb, var(--warna-latar) 60%, var(--warna-bening));
+  color: var(--warna-aktif);
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--warna-bening);
+}
+
+.tombol-pratinjau .lucide {
+  width: var(--ukuran-aksi);
+  height: var(--ukuran-aksi);
+  stroke-width: var(--tebal-ikon);
+}
+
+.tombol-suara::after {
+  content: '';
+  position: absolute;
+  display: none;
+  width: calc(var(--ukuran-aksi) * 1.25);
+  height: var(--tebal-fokus);
+  border-radius: var(--bulat);
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+
+.tombol-suara[aria-pressed='false']::after {
+  display: block;
+}
+
+.tombol-pratinjau:focus-visible {
+  outline: var(--tebal-fokus) solid var(--warna-aktif);
+  outline-offset: var(--tebal-fokus);
+}
+
+.ikon-tutup,
+.tombol-layar[aria-pressed='true'] .ikon-buka {
+  display: none;
+}
+
+.tombol-layar[aria-pressed='true'] .ikon-tutup {
+  display: block;
+}
+
+.konten:has(.layar-penuh) {
+  z-index: var(--susun-atas);
+}
+
+.bingkai-pratinjau.layar-penuh {
+  position: fixed;
+  inset: var(--nol);
+  z-index: calc(var(--susun-atas) + 1);
+  background: var(--warna-latar);
+  touch-action: none;
+}
+
+.layar-penuh .pratinjau {
+  object-fit: contain;
+  border-radius: var(--nol);
+  background: var(--warna-bening);
+}
+
+.area-game,
+.area-snake {
+  display: flex;
+  flex: var(--isi-sisa);
+  flex-direction: column;
+  align-items: center;
+  min-width: var(--nol);
+  padding: var(--jarak-aksi) var(--jarak-sedang) calc(var(--ukuran-avatar) + var(--jarak-sedang) * 2);
+  overflow: hidden;
+  border-radius: var(--radius-kartu);
+  background: var(--warna-permukaan);
+  container-type: size;
+}
+
+.judul-game {
+  color: var(--warna-aktif);
+  font-size: 1.5rem;
+  font-weight: var(--tebal-huruf);
+  line-height: var(--tinggi-baris);
+  text-align: center;
+}
+
+.keterangan-game {
+  color: var(--warna-ikon);
+  font-size: var(--huruf-kecil);
+  text-align: center;
+}
+
+.papan-game {
+  width: clamp(9rem, min(calc(100cqw - 2rem), calc(100cqh - 9rem)), 24rem);
+  margin-top: var(--jarak-aksi);
+}
+
+.grid-game {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: var(--jarak-kecil);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+
+.sel-game {
+  display: grid;
+  place-items: center;
+  min-width: var(--nol);
+  min-height: var(--nol);
+  padding: var(--nol);
+  border: var(--nol);
+  border-radius: var(--radius);
+  background: var(--warna-latar);
+  font-family: var(--huruf-utama);
+  font-size: 18cqw;
+  font-weight: var(--tebal-huruf);
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--warna-bening);
+}
+
+.sel-game[data-tanda='X'] {
+  color: var(--warna-sian);
+}
+
+.sel-game[data-tanda='O'] {
+  color: var(--warna-merah-muda);
+}
+
+.sel-game[aria-disabled='true'] {
+  cursor: default;
+}
+
+.sel-game.menang {
+  outline: var(--tebal-fokus) solid var(--warna-aktif);
+  outline-offset: calc(var(--tebal-fokus) * -1);
+}
+
+.sel-game:focus-visible,
+.tombol-ulang:focus-visible,
+.tombol-arah:focus-visible {
+  outline: var(--tebal-fokus) solid var(--warna-aktif);
+  outline-offset: var(--tebal-fokus);
+}
+
+.baris-game {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--jarak-sedang);
+}
+
+.statistik-game {
+  display: flex;
+  gap: var(--jarak-aksi);
+  font-size: var(--huruf-nama);
+}
+
+.angka-game {
+  display: flex;
+  gap: var(--jarak-kecil);
+  color: var(--warna-ikon);
+}
+
+.angka-game strong {
+  color: var(--warna-aktif);
+  font-weight: var(--tebal-huruf);
+}
+
+.tombol-ulang,
+.tombol-arah {
+  display: grid;
+  place-items: center;
+  width: var(--ukuran-avatar);
+  height: var(--ukuran-avatar);
+  border: var(--nol);
+  border-radius: var(--radius);
+  background: var(--warna-latar);
+  color: var(--warna-aktif);
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--warna-bening);
+}
+
+.tombol-ulang .lucide,
+.tombol-arah .lucide {
+  width: var(--ukuran-aksi);
+  height: var(--ukuran-aksi);
+  stroke-width: var(--tebal-ikon);
+}
+
+.sr-saja {
+  position: absolute;
+  width: var(--lebar-titik);
+  height: var(--lebar-titik);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.area-snake {
+  padding-bottom: var(--jarak-sedang);
+}
+
+.papan-snake {
+  width: clamp(9rem, min(calc(100cqw - 2rem), calc(100cqh - 15rem)), 24rem);
+  margin-top: var(--jarak-aksi);
+  margin-bottom: var(--jarak-sedang);
+}
+
+.kanvas-snake {
+  position: relative;
+}
+
+.kanvas {
+  display: block;
+  width: var(--penuh);
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--warna-latar);
+}
+
+.pesan-snake {
+  position: absolute;
+  inset: var(--nol);
+  width: max-content;
+  max-width: var(--penuh);
+  height: max-content;
+  margin: auto;
+  padding: var(--jarak-kecil) var(--jarak-sedang);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--warna-latar) 80%, var(--warna-bening));
+  color: var(--warna-aktif);
+  font-size: var(--huruf-nama);
+  font-weight: var(--tebal-huruf);
+  text-align: center;
+  pointer-events: none;
+}
+
+.kontrol-snake {
+  display: grid;
+  grid-template: repeat(2, var(--ukuran-avatar)) / repeat(3, var(--ukuran-avatar));
+  gap: var(--jarak-kecil);
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.tombol-arah {
+  touch-action: manipulation;
+}
+
+.arah-atas {
+  grid-area: 1 / 2;
+}
+
+.arah-kiri {
+  grid-area: 2 / 1;
+}
+
+.arah-bawah {
+  grid-area: 2 / 2;
+}
+
+.arah-kanan {
+  grid-area: 2 / 3;
+}
+
+.layar-penuh .area-game,
+.layar-penuh .area-snake {
+  border-radius: var(--nol);
+}
+
+.layar-penuh .aksi-pratinjau {
+  bottom: calc(var(--jarak-sedang) + var(--area-aman));
+}
+
+main {
+  position: relative;
+  height: var(--tinggi-layar);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.titik-henti {
+  position: absolute;
+  left: var(--nol);
+  width: var(--lebar-titik);
+  height: var(--penuh);
+  pointer-events: none;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.titik-henti:nth-of-type(1) {
+  top: var(--posisi-pertama);
+}
+
+.titik-henti:nth-of-type(2) {
+  top: var(--posisi-kedua);
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="konten" aria-label="Konten">
+    <div class="bingkai-pratinjau">
+      <div class="area-game">
+        <h2 class="judul-game">Tic Tac Toe</h2>
+        <small class="keterangan-game">Created for Demo by OwnCreator</small>
+        <div class="papan-game">
+          <div class="grid-game" role="group" aria-label="Papan permainan">
+          <button type="button" class="sel-game" data-indeks="0" aria-label="Kotak 1, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="1" aria-label="Kotak 2, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="2" aria-label="Kotak 3, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="3" aria-label="Kotak 4, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="4" aria-label="Kotak 5, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="5" aria-label="Kotak 6, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="6" aria-label="Kotak 7, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="7" aria-label="Kotak 8, kosong" aria-disabled="false"></button>
+          <button type="button" class="sel-game" data-indeks="8" aria-label="Kotak 9, kosong" aria-disabled="false"></button>
+          </div>
+          <div class="baris-game">
+            <div class="statistik-game" role="group" aria-label="Statistik">
+              <span class="angka-game" aria-label="Menang 0"><span>W</span><strong data-statistik="menang">0</strong></span>
+              <span class="angka-game" aria-label="Seri 0"><span>D</span><strong data-statistik="seri">0</strong></span>
+              <span class="angka-game" aria-label="Kalah 0"><span>L</span><strong data-statistik="kalah">0</strong></span>
+            </div>
+            <button type="button" class="tombol-ulang" aria-label="Ulangi permainan">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <p class="sr-saja" role="status"></p>
+      </div>
+      <div class="aksi-pratinjau">
+        <button type="button" class="tombol-pratinjau tombol-suara" aria-label="Suara" aria-pressed="true">
+          <i data-lucide="audio-lines" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="tombol-pratinjau tombol-layar" aria-label="Layar penuh" aria-pressed="false">
+          <i class="ikon-buka" data-lucide="square-arrow-out-up-right" aria-hidden="true"></i>
+          <i class="ikon-tutup" data-lucide="minimize-2" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="baris-aksi">
+      <div class="kelompok-aksi">
+        <button type="button" class="tombol-aksi" aria-label="Suka, 1,7 rb" aria-pressed="true">
+          <svg class="ikon-aksi ikon-suka" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.5 2 12.800 2 8.800 2 5.800 4.300 3.500 7.200 3.500c2 0 3.800 1.100 4.800 2.800 1-1.700 2.800-2.800 4.800-2.800 2.900 0 5.200 2.300 5.200 5.300 0 4-3 7.700-10 12.200Z"/></svg>
+          <span>1,7 rb</span>
+        </button>
+        <button type="button" class="tombol-aksi" aria-label="Komentar, 233">
+          <svg class="ikon-aksi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-3l-3 3.5L9 18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path class="detail" d="M7.5 8.5h9M7.5 12.5h6"/></svg>
+          <span>233</span>
+        </button>
+        <button type="button" class="tombol-aksi tombol-favorit" aria-label="Favorit, 43" aria-pressed="false">
+          <svg class="ikon-aksi ikon-favorit" viewBox="0 0 24 24" aria-hidden="true"><path class="favorit-belakang" d="M10 2.500h9a2 2 0 0 1 2 2V18l-6.500-4.500L8 18V4.500a2 2 0 0 1 2-2Z"/><path class="favorit-depan" d="M5 6.500h9a2 2 0 0 1 2 2V22l-6.500-4.500L3 22V8.500a2 2 0 0 1 2-2Z"/><path class="favorit-bintang" d="M9.500 9.600 10.350 11.830 12.730 11.950 10.880 13.450 11.500 15.750 9.500 14.450 7.500 15.750 8.120 13.450 6.270 11.950 8.650 11.830Z"/></svg>
+          <span>43</span>
+        </button>
+      </div>
+      <div class="kelompok-aksi">
+        <button type="button" class="tombol-aksi" aria-label="Unduh">
+          <svg class="ikon-aksi ikon-garis" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.500 10.500 12 15l4.500-4.500M4 16v2.500a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V16"/></svg>
+        </button>
+        <button type="button" class="tombol-aksi" aria-label="Bagikan">
+          <svg class="ikon-aksi" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 3.500 22 11l-8.500 7.500V14C8 14 4.500 16 2 20c.5-7 4.500-11.500 11.500-12Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="baris-profil">
+      <div class="avatar">
+        <img class="foto-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80" alt="Foto profil OwnCreator">
+        <button type="button" class="lencana-tambah" aria-label="Tambah OwnCreator">
+          <svg class="ikon-lencana" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="identitas">
+        <p class="nama-game">Tic Tac Toe</p>
+        <p class="nama-kreator">@OwnCreator</p>
+      </div>
+      <button type="button" class="tombol-buat">
+        <span class="bingkai-buat bingkai-ikuti">Follow</span>
+      </button>
+    </div>
+  </section>
+  <section class="konten" aria-label="Konten">
+    <div class="bingkai-pratinjau">
+      <div class="area-snake">
+        <h2 class="judul-game">Snake</h2>
+        <small class="keterangan-game">Created for Demo by OwnCreator</small>
+        <div class="papan-snake">
+          <div class="kanvas-snake">
+            <canvas class="kanvas" role="img" aria-label="Papan Snake"></canvas>
+            <p class="pesan-snake">Tekan panah untuk mulai</p>
+          </div>
+          <div class="baris-game">
+            <div class="statistik-game" role="group" aria-label="Statistik">
+              <span class="angka-game" aria-label="Skor 0"><span>Skor</span><strong data-snake="skor">0</strong></span>
+              <span class="angka-game" aria-label="Kecepatan 1.00x"><span>Kecepatan</span><strong data-snake="kecepatan">1.00x</strong></span>
+            </div>
+            <button type="button" class="tombol-ulang" aria-label="Ulangi permainan">
+              <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="kontrol-snake" role="group" aria-label="Kontrol arah">
+          <button type="button" class="tombol-arah arah-atas" data-arah="atas" aria-label="Atas">
+            <i data-lucide="arrow-up" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="tombol-arah arah-kanan" data-arah="kanan" aria-label="Kanan">
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="tombol-arah arah-bawah" data-arah="bawah" aria-label="Bawah">
+            <i data-lucide="arrow-down" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="tombol-arah arah-kiri" data-arah="kiri" aria-label="Kiri">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="sr-saja" role="status"></p>
+      </div>
+      <div class="aksi-pratinjau">
+        <button type="button" class="tombol-pratinjau tombol-suara" aria-label="Suara" aria-pressed="true">
+          <i data-lucide="audio-lines" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="tombol-pratinjau tombol-layar" aria-label="Layar penuh" aria-pressed="false">
+          <i class="ikon-buka" data-lucide="square-arrow-out-up-right" aria-hidden="true"></i>
+          <i class="ikon-tutup" data-lucide="minimize-2" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="baris-aksi">
+      <div class="kelompok-aksi">
+        <button type="button" class="tombol-aksi" aria-label="Suka, 982" aria-pressed="false">
+          <svg class="ikon-aksi ikon-suka" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16.5 2 12.800 2 8.800 2 5.800 4.300 3.500 7.200 3.500c2 0 3.800 1.100 4.800 2.800 1-1.700 2.800-2.800 4.800-2.800 2.900 0 5.200 2.300 5.200 5.300 0 4-3 7.700-10 12.200Z"/></svg>
+          <span>982</span>
+        </button>
+        <button type="button" class="tombol-aksi" aria-label="Komentar, 104">
+          <svg class="ikon-aksi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-3l-3 3.5L9 18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path class="detail" d="M7.5 8.5h9M7.5 12.5h6"/></svg>
+          <span>104</span>
+        </button>
+        <button type="button" class="tombol-aksi tombol-favorit" aria-label="Favorit, 27" aria-pressed="true">
+          <svg class="ikon-aksi ikon-favorit" viewBox="0 0 24 24" aria-hidden="true"><path class="favorit-belakang" d="M10 2.500h9a2 2 0 0 1 2 2V18l-6.500-4.500L8 18V4.500a2 2 0 0 1 2-2Z"/><path class="favorit-depan" d="M5 6.500h9a2 2 0 0 1 2 2V22l-6.500-4.500L3 22V8.500a2 2 0 0 1 2-2Z"/><path class="favorit-bintang" d="M9.500 9.600 10.350 11.830 12.730 11.950 10.880 13.450 11.500 15.750 9.500 14.450 7.500 15.750 8.120 13.450 6.270 11.950 8.650 11.830Z"/></svg>
+          <span>27</span>
+        </button>
+      </div>
+      <div class="kelompok-aksi">
+        <button type="button" class="tombol-aksi" aria-label="Unduh">
+          <svg class="ikon-aksi ikon-garis" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11M7.500 10.500 12 15l4.500-4.500M4 16v2.500a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V16"/></svg>
+        </button>
+        <button type="button" class="tombol-aksi" aria-label="Bagikan">
+          <svg class="ikon-aksi" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 3.500 22 11l-8.500 7.500V14C8 14 4.500 16 2 20c.5-7 4.500-11.500 11.500-12Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="baris-profil">
+      <div class="avatar">
+        <img class="foto-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80" alt="Foto profil OwnCreator">
+        <button type="button" class="lencana-tambah" aria-label="Tambah OwnCreator">
+          <svg class="ikon-lencana" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="identitas">
+        <p class="nama-game">Snake</p>
+        <p class="nama-kreator">@OwnCreator</p>
+      </div>
+      <button type="button" class="tombol-buat">
+        <span class="bingkai-buat bingkai-ikuti">Follow</span>
+      </button>
+    </div>
+  </section>
+  <div class="titik-henti" aria-hidden="true"></div>
+  <div class="titik-henti" aria-hidden="true"></div>
+</main>
+<nav class="bilah-tab" aria-label="Navigasi utama">
+  <div class="daftar-tab">
+    <button type="button" class="tombol-tab" aria-label="Beranda" aria-current="page">
+      <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5c1 0 1.7.4 2.5 1l5 3.8c1.100.8 1.500 1.700 1.500 3v7.2c0 2.500-1.500 4-4 4H7c-2.500 0-4-1.500-4-4v-7.2c0-1.300.4-2.200 1.500-3l5-3.8c.8-.6 1.500-1 2.500-1Z"/>
+        <path class="detail" d="M9 17h6"/>
+      </svg>
+    </button>
+    <button type="button" class="tombol-tab" aria-label="Jelajah">
+      <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path class="lubang" d="M17 7 14 14 7 17l3-7Z"/>
+        <circle cx="12" cy="12" r="1.4"/>
+      </svg>
+    </button>
+    <button type="button" class="tombol-buat" aria-label="Buat">
+      <span class="bingkai-buat">
+        <svg class="ikon ikon-plus" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 4.5v15M4.5 12h15"/>
+        </svg>
+      </span>
+    </button>
+    <button type="button" class="tombol-tab" aria-label="Notifikasi">
+      <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2.5c-4.2 0-6.8 3.100-6.8 7.300v3.400L3.400 16c-.7 1.200 0 2.300 1.400 2.300h14.400c1.400 0 2.100-1.100 1.400-2.300l-1.8-2.8V9.800c0-4.200-2.600-7.300-6.8-7.300Z"/>
+        <path class="detail" d="M13.8 5.700c1.500.6 2.500 1.800 2.800 3.400"/>
+        <path d="M9.300 19.600h5.400a2.700 2.400 0 0 1-5.4 0Z"/>
+      </svg>
+    </button>
+    <button type="button" class="tombol-tab" aria-label="Pengguna">
+      <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="7" r="4.6"/>
+        <path d="M3 18.800c0-3.500 4-5.600 9-5.600s9 2.100 9 5.600c0 1.500-1 2.400-2.400 2.400H5.400C4 21.200 3 20.300 3 18.800Z"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+<script>
+const daftarTombol = document.querySelectorAll(".tombol-tab");
+
+daftarTombol.forEach((tombol) => {
+  tombol.addEventListener("click", () => {
+    daftarTombol.forEach((lainnya) => lainnya.removeAttribute("aria-current"));
+    tombol.setAttribute("aria-current", "page");
+  });
+});
+</script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script type="module">
+const tombolSuara = document.querySelectorAll('.tombol-suara');
+
+window.lucide.createIcons();
+
+const bingkaiPratinjau = document.querySelectorAll('.bingkai-pratinjau');
+
+const aturLayarPenuh = (bingkai, aktif) => {
+  const tombol = bingkai.querySelector('.tombol-layar');
+  bingkai.classList.toggle('layar-penuh', aktif);
+  tombol.setAttribute('aria-pressed', String(aktif));
+  tombol.setAttribute('aria-label', aktif ? 'Tutup layar penuh' : 'Layar penuh');
+};
+
+const bukaLayarPenuh = async (bingkai) => {
+  aturLayarPenuh(bingkai, true);
+  try {
+    await bingkai.requestFullscreen();
+  } catch {
+    return;
+  }
+};
+
+const tutupLayarPenuh = async (bingkai) => {
+  aturLayarPenuh(bingkai, false);
+  if (!document.fullscreenElement) return;
+  try {
+    await document.exitFullscreen();
+  } catch {
+    return;
+  }
+};
+
+bingkaiPratinjau.forEach((bingkai) => {
+  bingkai.querySelector('.tombol-layar').addEventListener('click', () => {
+    if (bingkai.classList.contains('layar-penuh')) tutupLayarPenuh(bingkai);
+    else bukaLayarPenuh(bingkai);
+  });
+});
+
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) return;
+  bingkaiPratinjau.forEach((bingkai) => aturLayarPenuh(bingkai, false));
+});
+
+document.addEventListener('keydown', (peristiwa) => {
+  if (peristiwa.key !== 'Escape') return;
+  bingkaiPratinjau.forEach((bingkai) => {
+    if (bingkai.classList.contains('layar-penuh')) tutupLayarPenuh(bingkai);
+  });
+});
+
+const GARIS_MENANG = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+const URUTAN_LANGKAH = [4, 0, 2, 6, 8, 1, 3, 5, 7];
+const TANDA_PEMAIN = 'X';
+const TANDA_KOMPUTER = 'O';
+const PELUANG_ACAK = 0.35;
+const JEDA_KOMPUTER = 450;
+const LABEL_STATISTIK = { menang: 'Menang', seri: 'Seri', kalah: 'Kalah' };
+
+const area = document.querySelector('.area-game');
+const sel = [...area.querySelectorAll('.sel-game')];
+const pengumuman = area.querySelector('[role="status"]');
+const statistik = { menang: 0, seri: 0, kalah: 0 };
+const keadaan = { papan: Array(9).fill(''), selesai: false, giliranKomputer: false, timer: null };
+
+const simulasi = (papan, indeks, tanda) => {
+  const salinan = [...papan];
+  salinan[indeks] = tanda;
+  return salinan;
+};
+
+const cariPemenang = (papan) => {
+  const garis = GARIS_MENANG.find(([a, b, c]) => papan[a] && papan[a] === papan[b] && papan[a] === papan[c]);
+  return garis ? { tanda: papan[garis[0]], garis } : null;
+};
+
+const pilihLangkahKomputer = (papan) => {
+  const kosong = papan.flatMap((isi, indeks) => (isi === '' ? [indeks] : []));
+  const menang = kosong.find((indeks) => cariPemenang(simulasi(papan, indeks, TANDA_KOMPUTER)));
+  if (menang !== undefined) return menang;
+  const blokir = kosong.find((indeks) => cariPemenang(simulasi(papan, indeks, TANDA_PEMAIN)));
+  if (blokir !== undefined) return blokir;
+  if (Math.random() < PELUANG_ACAK) return kosong[Math.floor(Math.random() * kosong.length)];
+  return URUTAN_LANGKAH.find((indeks) => papan[indeks] === '');
+};
+
+const tampilkanPapan = (garisMenang = []) => {
+  sel.forEach((elemen, indeks) => {
+    const isi = keadaan.papan[indeks];
+    elemen.textContent = isi;
+    elemen.dataset.tanda = isi;
+    elemen.classList.toggle('menang', garisMenang.includes(indeks));
+    elemen.setAttribute('aria-disabled', String(isi !== '' || keadaan.selesai));
+    elemen.setAttribute('aria-label', `Kotak ${indeks + 1}, ${isi || 'kosong'}`);
+  });
+};
+
+const tampilkanStatistik = () => {
+  area.querySelectorAll('[data-statistik]').forEach((elemen) => {
+    const kunci = elemen.dataset.statistik;
+    elemen.textContent = statistik[kunci];
+    elemen.parentElement.setAttribute('aria-label', `${LABEL_STATISTIK[kunci]} ${statistik[kunci]}`);
+  });
+};
+
+const akhiriPermainan = (kunci, pesan, garisMenang) => {
+  keadaan.selesai = true;
+  statistik[kunci] += 1;
+  tampilkanPapan(garisMenang);
+  tampilkanStatistik();
+  pengumuman.textContent = pesan;
+};
+
+const periksaAkhir = () => {
+  const hasil = cariPemenang(keadaan.papan);
+  if (hasil) {
+    const pemainMenang = hasil.tanda === TANDA_PEMAIN;
+    akhiriPermainan(pemainMenang ? 'menang' : 'kalah', pemainMenang ? 'Kamu menang' : 'Komputer menang', hasil.garis);
+    return true;
+  }
+  if (!keadaan.papan.includes('')) {
+    akhiriPermainan('seri', 'Permainan seri', []);
+    return true;
+  }
+  return false;
+};
+
+const langkahKomputer = () => {
+  keadaan.giliranKomputer = false;
+  keadaan.papan[pilihLangkahKomputer(keadaan.papan)] = TANDA_KOMPUTER;
+  tampilkanPapan();
+  periksaAkhir();
+};
+
+const langkahPemain = (indeks) => {
+  if (keadaan.selesai || keadaan.giliranKomputer || keadaan.papan[indeks] !== '') return;
+  keadaan.papan[indeks] = TANDA_PEMAIN;
+  tampilkanPapan();
+  if (periksaAkhir()) return;
+  keadaan.giliranKomputer = true;
+  keadaan.timer = setTimeout(langkahKomputer, JEDA_KOMPUTER);
+};
+
+const ulangiPermainan = () => {
+  clearTimeout(keadaan.timer);
+  keadaan.papan = Array(9).fill('');
+  keadaan.selesai = false;
+  keadaan.giliranKomputer = false;
+  tampilkanPapan();
+  pengumuman.textContent = 'Permainan diulang';
+};
+
+area.querySelector('.grid-game').addEventListener('click', (peristiwa) => {
+  const elemen = peristiwa.target.closest('.sel-game');
+  if (elemen) langkahPemain(Number(elemen.dataset.indeks));
+});
+
+area.querySelector('.tombol-ulang').addEventListener('click', ulangiPermainan);
+
+const UKURAN_PAPAN = 16;
+const PANJANG_AWAL = 3;
+const INTERVAL_DASAR = 220;
+const TAMBAHAN_KECEPATAN = 0.15;
+const BATAS_ANTRIAN_ARAH = 2;
+const ARAH = { atas: { x: 0, y: -1 }, kanan: { x: 1, y: 0 }, bawah: { x: 0, y: 1 }, kiri: { x: -1, y: 0 } };
+
+const areaSnake = document.querySelector('.area-snake');
+const kanvas = areaSnake.querySelector('.kanvas');
+const konteks = kanvas.getContext('2d');
+const pesanSnake = areaSnake.querySelector('.pesan-snake');
+const pengumumanSnake = areaSnake.querySelector('[role="status"]');
+const gayaRoot = getComputedStyle(document.documentElement);
+const warnaSnake = {
+  kepala: gayaRoot.getPropertyValue('--warna-aktif').trim(),
+  badan: gayaRoot.getPropertyValue('--warna-sian').trim(),
+  apel: gayaRoot.getPropertyValue('--warna-merah-muda').trim()
+};
+const snake = { ular: [], arah: ARAH.kanan, antrian: [], apel: null, skor: 0, berjalan: false, selesai: false, timer: null };
+
+const samaPosisi = (a, b) => a.x === b.x && a.y === b.y;
+const berlawanan = (a, b) => a.x + b.x === 0 && a.y + b.y === 0;
+const hitungKecepatan = () => 1 + snake.skor * TAMBAHAN_KECEPATAN;
+
+const gambarSnake = () => {
+  const ukuran = kanvas.clientWidth;
+  if (!ukuran) return;
+  const piksel = Math.round(ukuran * (window.devicePixelRatio || 1));
+  if (kanvas.width !== piksel) {
+    kanvas.width = piksel;
+    kanvas.height = piksel;
+  }
+  konteks.setTransform(piksel / ukuran, 0, 0, piksel / ukuran, 0, 0);
+  konteks.clearRect(0, 0, ukuran, ukuran);
+  const sel = ukuran / UKURAN_PAPAN;
+  const celah = sel * 0.08;
+  if (snake.apel) {
+    konteks.fillStyle = warnaSnake.apel;
+    konteks.beginPath();
+    konteks.arc((snake.apel.x + 0.5) * sel, (snake.apel.y + 0.5) * sel, sel * 0.38, 0, Math.PI * 2);
+    konteks.fill();
+  }
+  snake.ular.forEach((segmen, indeks) => {
+    konteks.fillStyle = indeks === 0 ? warnaSnake.kepala : warnaSnake.badan;
+    konteks.beginPath();
+    konteks.roundRect(segmen.x * sel + celah, segmen.y * sel + celah, sel - celah * 2, sel - celah * 2, sel * 0.28);
+    konteks.fill();
+  });
+};
+
+const tampilkanStatistikSnake = () => {
+  const kecepatan = `${hitungKecepatan().toFixed(2)}x`;
+  const nilai = { skor: snake.skor, kecepatan };
+  areaSnake.querySelectorAll('[data-snake]').forEach((elemen) => {
+    const kunci = elemen.dataset.snake;
+    elemen.textContent = nilai[kunci];
+    elemen.parentElement.setAttribute('aria-label', `${kunci === 'skor' ? 'Skor' : 'Kecepatan'} ${nilai[kunci]}`);
+  });
+};
+
+const letakkanApel = () => {
+  const kosong = [];
+  for (let y = 0; y < UKURAN_PAPAN; y += 1) {
+    for (let x = 0; x < UKURAN_PAPAN; x += 1) {
+      if (!snake.ular.some((segmen) => samaPosisi(segmen, { x, y }))) kosong.push({ x, y });
+    }
+  }
+  snake.apel = kosong.length ? kosong[Math.floor(Math.random() * kosong.length)] : null;
+};
+
+const akhiriSnake = (pesan) => {
+  clearTimeout(snake.timer);
+  snake.selesai = true;
+  snake.berjalan = false;
+  pesanSnake.textContent = pesan;
+  pesanSnake.hidden = false;
+  pengumumanSnake.textContent = `${pesan}, skor ${snake.skor}`;
+  gambarSnake();
+};
+
+const jadwalkanLangkah = () => {
+  snake.timer = setTimeout(langkahSnake, INTERVAL_DASAR / hitungKecepatan());
+};
+
+const langkahSnake = () => {
+  snake.arah = snake.antrian.shift() ?? snake.arah;
+  const kepala = snake.ular[0];
+  const baru = {
+    x: (kepala.x + snake.arah.x + UKURAN_PAPAN) % UKURAN_PAPAN,
+    y: (kepala.y + snake.arah.y + UKURAN_PAPAN) % UKURAN_PAPAN
+  };
+  const makan = snake.apel !== null && samaPosisi(baru, snake.apel);
+  const badan = makan ? snake.ular : snake.ular.slice(0, -1);
+  if (badan.some((segmen) => samaPosisi(segmen, baru))) {
+    akhiriSnake('Game over');
+    return;
+  }
+  snake.ular.unshift(baru);
+  if (!makan) snake.ular.pop();
+  if (makan) {
+    snake.skor += 1;
+    letakkanApel();
+    tampilkanStatistikSnake();
+  }
+  if (snake.apel === null) {
+    akhiriSnake('Menang');
+    return;
+  }
+  gambarSnake();
+  jadwalkanLangkah();
+};
+
+const aturArahSnake = (nama) => {
+  if (snake.selesai) return;
+  const arahBaru = ARAH[nama];
+  const terakhir = snake.antrian.at(-1) ?? snake.arah;
+  const valid = !samaPosisi(arahBaru, terakhir) && !berlawanan(arahBaru, terakhir);
+  if (valid && snake.antrian.length < BATAS_ANTRIAN_ARAH) snake.antrian.push(arahBaru);
+  if (snake.berjalan) return;
+  snake.berjalan = true;
+  pesanSnake.hidden = true;
+  jadwalkanLangkah();
+};
+
+const ulangiSnake = () => {
+  clearTimeout(snake.timer);
+  const tengah = Math.floor(UKURAN_PAPAN / 2);
+  snake.ular = Array.from({ length: PANJANG_AWAL }, (_, indeks) => ({ x: tengah - 2 - indeks, y: tengah }));
+  snake.arah = ARAH.kanan;
+  snake.antrian = [];
+  snake.skor = 0;
+  snake.berjalan = false;
+  snake.selesai = false;
+  letakkanApel();
+  tampilkanStatistikSnake();
+  pesanSnake.textContent = 'Tekan panah untuk mulai';
+  pesanSnake.hidden = false;
+  gambarSnake();
+};
+
+areaSnake.querySelector('.kontrol-snake').addEventListener('click', (peristiwa) => {
+  const tombol = peristiwa.target.closest('[data-arah]');
+  if (tombol) aturArahSnake(tombol.dataset.arah);
+});
+
+areaSnake.querySelector('.tombol-ulang').addEventListener('click', () => {
+  ulangiSnake();
+  pengumumanSnake.textContent = 'Permainan diulang';
+});
+
+new ResizeObserver(gambarSnake).observe(kanvas);
+ulangiSnake();
+
+document.querySelectorAll('.tombol-aksi[aria-pressed]').forEach((tombol) => {
+  tombol.addEventListener('click', () => {
+    const aktif = tombol.getAttribute('aria-pressed') !== 'true';
+    tombol.setAttribute('aria-pressed', String(aktif));
+    const ikon = tombol.querySelector('.ikon-favorit');
+    if (!ikon || !aktif) return;
+    ikon.classList.remove('denyut');
+    ikon.getBoundingClientRect();
+    ikon.classList.add('denyut');
+    ikon.addEventListener('animationend', () => ikon.classList.remove('denyut'), { once: true });
+  });
+});
+
+tombolSuara.forEach((tombol) => {
+  tombol.addEventListener('click', () => {
+    const aktif = tombol.getAttribute('aria-pressed') !== 'true';
+    tombolSuara.forEach((lainnya) => lainnya.setAttribute('aria-pressed', String(aktif)));
+  });
+});
+</script>
+</body>
+</html>
